@@ -1,0 +1,129 @@
+/* ============================================
+   NUNA FLIX - 넷플릭스 스타일 영화 사이트
+   UTF-8 인코딩 기준
+   ============================================ */
+
+/* 기본 리셋 및 전역 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #141414;  /* 넷플릭스 스타일 어두운 배경 */
+    color: #ffffff;             /* 텍스트 흰색 */
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* ============================================
+   헤더 영역
+   ============================================ */
+.header {
+    padding: 24px 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   메인 콘텐츠 & 그리드
+   가로 6개, 세로 5개 (총 30개 카드)
+   ============================================ */
+.main {
+    padding: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.movie-grid {
+    display: grid;
+    /* 가로 6개, 세로 5행 (auto로 30개 자동 배치) */
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: minmax(280px, auto);
+    gap: 20px;  /* 카드 간 여백 */
+}
+
+/* 로딩 메시지 */
+.loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================
+   영화 카드
+   ============================================ */
+.movie-card {
+    background: #1f1f1f;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;  /* 부드러운 호버 애니메이션 */
+}
+
+/* 호버 시 카드 1.1배 확대 */
+.movie-card:hover {
+    transform: scale(1.1);
+}
+
+.movie-card-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card-info {
+    padding: 12px;
+}
+
+.movie-card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-card-rating {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ============================================
+   반응형: 화면이 좁아지면 열 개수 감소
+   ============================================ */
+@media (max-width: 1200px) {
+    .movie-grid {
+        grid-template-columns: repeat(4, 1fr);  /* 가로 4개 */
+    }
+}
+
+@media (max-width: 600px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);  /* 가로 2개 */
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .main {
+        padding: 16px;
+    }
+}
